@@ -1,8 +1,9 @@
 function addNote() {
   const subject = document.getElementById("subject").value;
   const note = document.getElementById("note").value;
+  const branch = document.getElementById("branch").value;
 
-  if (subject === "" || note === "") {
+  if (subject === "" || note === "" || branch === "") {
     alert("Please fill all fields");
     return;
   }
@@ -15,7 +16,9 @@ function addNote() {
 
   noteDiv.innerHTML = `
         <h3>${subject}</h3>
+        <h4>${branch}</h4>
         <p>${note}</p>
+
         <button onclick="deleteNote(this)">Delete</button>
     `;
 
@@ -23,6 +26,7 @@ function addNote() {
 
   document.getElementById("subject").value = "";
   document.getElementById("note").value = "";
+  document.getElementById("branch").value = "";
 }
 
 function deleteNote(button) {
